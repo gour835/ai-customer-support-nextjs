@@ -4,8 +4,6 @@ import { Email_Message_Props } from "@/app/lib/types";
 import {client, lock } from "@/lib/imapFlow";
 import { simpleParser } from "mailparser";
 
-
-
 export async function getEmail() {
     const emails: Email_Message_Props[] = [];
     const uids: number[] = [];
