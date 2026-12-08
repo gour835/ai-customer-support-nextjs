@@ -1,13 +1,12 @@
 'use server'
 
 import { Email_Message_Props } from "@/app/lib/types";
-import {client, lock} from "@/lib/imapFlow";
+import {client, lock } from "@/lib/imapFlow";
 import { simpleParser } from "mailparser";
 
 
 
 export async function getEmail() {
-    
     const emails: Email_Message_Props[] = [];
     const uids: number[] = [];
 
@@ -31,7 +30,11 @@ export async function getEmail() {
 
         }
         // await client.messageFlagsAdd(message.uid, ["\\Seen"], { uid: true });
-
+        if (uids.length) {
+            await client.messageFlagsAdd(uids, ["ai-processsed"], { uid: true, useLabels: true });
+            
+        }
+        
         return { success: true, emails };
     } catch (error) {
         console.log('error in ImapFlow: ', error);
