@@ -14,5 +14,5 @@ const client: ImapFlow = new ImapFlow({
 });
 
 await client.connect();
-const lock = await client.getMailboxLock("INBOX");
-export {client, lock};
+// const lock = await client.getMailboxLock("INBOX");
+export {client};
