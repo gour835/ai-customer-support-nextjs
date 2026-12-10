@@ -1,6 +1,7 @@
 import { simpleParser } from "mailparser";
 import { client } from "./lib/ImapFlow.ts";
 import { sendEmails } from "./controllers/transporter.ts";
+import type { AI_Email_Message_Props, Email_Message_Props } from "./types/email.ts";
 
 let running = false;
 
@@ -10,7 +11,7 @@ async function CheckEmails() {
     running = true;
 
     const uids: number[] = [];
-    const mails: { uid: number; from: string; subject: string; text: string }[] = [];
+    const mails: AI_Email_Message_Props[] = [];
 
     const lock = await client.getMailboxLock("INBOX");
     try {
@@ -26,17 +27,17 @@ async function CheckEmails() {
                 uid: message.uid,
                 from: parsed.from?.text ?? "",
                 subject: parsed.subject ?? "",
-                text: parsed.text ?? "",
+                message: parsed.text ?? "",
             });
             uids.push(message.uid);
         }
 
-        if (uids.length) {
+        if (uids.length && mails.length) {
             await client.messageFlagsAdd(uids, ["\\Seen"], { uid: true });
             await client.messageFlagsAdd(uids, ["ai-processed"], { uid: true, useLabels: true });
 
             // for now just the addresses; later pass `mails` to your AI step
-            await sendEmails(mails.map(m => m.from));
+            await sendEmails(mails);
         }
     } catch (error) {
         console.log("error in ImapFlow: ", error);
