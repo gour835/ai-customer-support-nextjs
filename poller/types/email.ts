@@ -5,5 +5,5 @@ export interface Email_Message_Props{
 }
 
 export interface AI_Email_Message_Props extends Email_Message_Props{
-    uid?: number
+    uid: number
 }

@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 import transporter from "../lib/NodeMailer.ts";
 import type { AI_Email_Message_Props } from "../types/email.ts";
 import { getAiEmailResponse } from "../ai.ts";
+import { client } from "../lib/ImapFlow.ts";
 
 export async function sendEmails(mails: AI_Email_Message_Props[]) {
     const email = process.env.EMAIL_ADDRESS?.toString();
@@ -25,8 +26,12 @@ export async function sendEmails(mails: AI_Email_Message_Props[]) {
 
         const AiResponse = await getAiEmailResponse(mailBody);
 
-        if (AiResponse.success && AiResponse.result?.output?.draftReply ) {
+        if (AiResponse.success && AiResponse.result?.output?.draftReply) {
             text = AiResponse.result?.output?.draftReply;
+        }
+
+        if (AiResponse.success && AiResponse.result?.output?.category && AiResponse.result?.output?.urgency) {
+            await client.messageFlagsAdd(mail.uid, [AiResponse.result?.output?.category, AiResponse.result?.output?.urgency], { uid: true, useLabels: true })
         }
 
         const message = {
@@ -39,8 +44,7 @@ export async function sendEmails(mails: AI_Email_Message_Props[]) {
             const info = await transporter.sendMail(message);
 
             console.log("Message sent: %s", info.messageId);
-            // Preview URL is only available when using an Ethereal test account
-            console.log("Preview URL: %s", nodemailer.getTestMessageUrl(info));
+
         } catch (err) {
             console.error("Error while sending mail:", err);
         }
