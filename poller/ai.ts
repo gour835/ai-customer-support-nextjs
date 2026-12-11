@@ -1,14 +1,7 @@
-import { success, z } from 'zod';
+import { z } from 'zod';
 import 'dotenv/config';
 import { generateText, Output } from 'ai';
 import { google } from '@ai-sdk/google';
-
-const emailBody = `
-Hi Support,
-My order #ORD-9921 arrived damaged today. Can I get a replacement shipped to Indore?
-Thanks,
-Rahul
-`;
 
 export async function getAiEmailResponse(emailBody: string) {
   try {

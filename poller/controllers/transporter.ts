@@ -1,8 +1,8 @@
-import nodemailer from "nodemailer";
 import transporter from "../lib/NodeMailer.ts";
 import type { AI_Email_Message_Props } from "../types/email.ts";
 import { getAiEmailResponse } from "../ai.ts";
 import { client } from "../lib/ImapFlow.ts";
+import { db } from "../src/prisma/db.ts";
 
 export async function sendEmails(mails: AI_Email_Message_Props[]) {
     const email = process.env.EMAIL_ADDRESS?.toString();
@@ -26,12 +26,18 @@ export async function sendEmails(mails: AI_Email_Message_Props[]) {
 
         const AiResponse = await getAiEmailResponse(mailBody);
 
-        if (AiResponse.success && AiResponse.result?.output?.draftReply) {
+        if (AiResponse.success && AiResponse.result?.output?.draftReply && AiResponse.result?.output?.category && AiResponse.result?.output?.urgency) {
             text = AiResponse.result?.output?.draftReply;
-        }
-
-        if (AiResponse.success && AiResponse.result?.output?.category && AiResponse.result?.output?.urgency) {
             await client.messageFlagsAdd(mail.uid, [AiResponse.result?.output?.category, AiResponse.result?.output?.urgency], { uid: true, useLabels: true })
+
+            await db.orm.public.messages.create({
+                uid: String(mail.uid),
+                from: mail.from,
+                message: mail.message,
+                category: AiResponse.result.output.category,
+                urgency: AiResponse.result.output.urgency,
+                reply: AiResponse.result.output.draftReply
+            })
         }
 
         const message = {

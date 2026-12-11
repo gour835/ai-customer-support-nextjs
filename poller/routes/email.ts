@@ -1,6 +1,6 @@
 import express, { type Request, type Response } from 'express';
 import type { Email_Message_Props } from '../types/email.ts';
-import { client, lock } from '../lib/ImapFlow.ts';
+import { client } from '../lib/ImapFlow.ts';
 import { simpleParser } from 'mailparser';
 
 const ImapFlowRouter = express.Router({ caseSensitive: true, strict: true });
@@ -13,6 +13,7 @@ ImapFlowRouter.get('/get', async (req: Request, res: Response) => {
 
     const emails: Email_Message_Props[] = [];
     const uids: number[] = [];
+    const lock = await client.getMailboxLock("INBOX");
 
     try {
         for await (const message of client.fetch(

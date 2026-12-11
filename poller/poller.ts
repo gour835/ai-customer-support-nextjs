@@ -1,7 +1,7 @@
 import { simpleParser } from "mailparser";
 import { client } from "./lib/ImapFlow.ts";
 import { sendEmails } from "./controllers/transporter.ts";
-import type { AI_Email_Message_Props, Email_Message_Props } from "./types/email.ts";
+import type { AI_Email_Message_Props } from "./types/email.ts";
 
 let running = false;
 

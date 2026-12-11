@@ -1,0 +1,24 @@
+// use prisma-8
+enum Category {
+  complaint
+  action
+  general
+}
+
+enum Urgency {
+  low
+  medium
+  high
+}
+
+model messages {
+  id        Uuid      @id(map: "message_pkey") @default(sql`gen_random_uuid()`)
+  uid       String
+  from      String
+  message   String?
+  category  Category
+  urgency   Urgency
+  reply     String
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt DateTime @default(now()) @onCreate(now())
+}

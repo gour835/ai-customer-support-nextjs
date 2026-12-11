@@ -4,6 +4,9 @@ export interface Email_Message_Props{
     message?: string
 }
 
-export interface AI_Email_Message_Props extends Email_Message_Props{
+export interface AI_Email_Message_Props{
     uid: number
+    subject: string,
+    from: string,
+    message: string
 }
