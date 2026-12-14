@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'ee5f499cae662f11380d626664e929ef7268c2a801d650933a5086176f0c86e5'>;
+  StorageHashBase<'0ea5d6f7b3306e724ef5f228d51baf3228249f967a98053fcc4f26f33a4f9ccc'>;
 export type ExecutionHash =
-  ExecutionHashBase<'08faab673b68175d2392d7290087394f2803a057cb2c34ec04fc91e38cb425c4'>;
+  ExecutionHashBase<'c150067560c8ebad1306d4e1e8f2bbb3426f6f3e025817df92afdab4ebb6ff82'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -273,6 +273,40 @@ type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 type FieldTypeOverrides = {
   readonly public: {
     readonly models: {
+      readonly jobsListings: {
+        readonly category: {
+          readonly output:
+            | 'web_front_end'
+            | 'web_back_end'
+            | 'web_full_stack'
+            | 'android_front_end'
+            | 'android_back_end'
+            | 'android_full_stack'
+            | 'system_programing'
+            | 'devops_junior'
+            | 'devops_senior'
+            | 'web3'
+            | 'applied_ai'
+            | 'ai_training'
+            | 'marketing'
+            | 'accouting';
+          readonly input:
+            | 'web_front_end'
+            | 'web_back_end'
+            | 'web_full_stack'
+            | 'android_front_end'
+            | 'android_back_end'
+            | 'android_full_stack'
+            | 'system_programing'
+            | 'devops_junior'
+            | 'devops_senior'
+            | 'web3'
+            | 'applied_ai'
+            | 'ai_training'
+            | 'marketing'
+            | 'accouting';
+        };
+      };
       readonly messages: {
         readonly category: {
           readonly output: 'complaint' | 'action' | 'general';
@@ -281,6 +315,12 @@ type FieldTypeOverrides = {
         readonly urgency: {
           readonly output: 'low' | 'medium' | 'high';
           readonly input: 'low' | 'medium' | 'high';
+        };
+      };
+      readonly products: {
+        readonly category: {
+          readonly output: 'service' | 'finished_product';
+          readonly input: 'service' | 'finished_product';
         };
       };
     };
@@ -304,6 +344,40 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 type ColumnTypeOverrides = {
   readonly public: {
+    readonly jobsListings: {
+      readonly category: {
+        readonly output:
+          | 'web_front_end'
+          | 'web_back_end'
+          | 'web_full_stack'
+          | 'android_front_end'
+          | 'android_back_end'
+          | 'android_full_stack'
+          | 'system_programing'
+          | 'devops_junior'
+          | 'devops_senior'
+          | 'web3'
+          | 'applied_ai'
+          | 'ai_training'
+          | 'marketing'
+          | 'accouting';
+        readonly input:
+          | 'web_front_end'
+          | 'web_back_end'
+          | 'web_full_stack'
+          | 'android_front_end'
+          | 'android_back_end'
+          | 'android_full_stack'
+          | 'system_programing'
+          | 'devops_junior'
+          | 'devops_senior'
+          | 'web3'
+          | 'applied_ai'
+          | 'ai_training'
+          | 'marketing'
+          | 'accouting';
+      };
+    };
     readonly messages: {
       readonly category: {
         readonly output: 'complaint' | 'action' | 'general';
@@ -312,6 +386,12 @@ type ColumnTypeOverrides = {
       readonly urgency: {
         readonly output: 'low' | 'medium' | 'high';
         readonly input: 'low' | 'medium' | 'high';
+      };
+    };
+    readonly products: {
+      readonly category: {
+        readonly output: 'service' | 'finished_product';
+        readonly input: 'service' | 'finished_product';
       };
     };
   };
@@ -332,6 +412,18 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_jobsListings = {
+    category: FieldOutputTypes['public']['jobsListings']['category'];
+    createdAt: FieldOutputTypes['public']['jobsListings']['createdAt'];
+    descriptions: FieldOutputTypes['public']['jobsListings']['descriptions'];
+    id: FieldOutputTypes['public']['jobsListings']['id'];
+    isOpen: FieldOutputTypes['public']['jobsListings']['isOpen'];
+    lastDate: FieldOutputTypes['public']['jobsListings']['lastDate'];
+    openings: FieldOutputTypes['public']['jobsListings']['openings'];
+    title: FieldOutputTypes['public']['jobsListings']['title'];
+    updatedAt: FieldOutputTypes['public']['jobsListings']['updatedAt'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_messages = {
     category: FieldOutputTypes['public']['messages']['category'];
     createdAt: FieldOutputTypes['public']['messages']['createdAt'];
@@ -344,11 +436,22 @@ export namespace Models {
     urgency: FieldOutputTypes['public']['messages']['urgency'];
     readonly [RelationKeys]?: never;
   };
+  export type public_products = {
+    category: FieldOutputTypes['public']['products']['category'];
+    createdAt: FieldOutputTypes['public']['products']['createdAt'];
+    id: FieldOutputTypes['public']['products']['id'];
+    remainingQuantity: FieldOutputTypes['public']['products']['remainingQuantity'];
+    title: FieldOutputTypes['public']['products']['title'];
+    updatedAt: FieldOutputTypes['public']['products']['updatedAt'];
+    readonly [RelationKeys]?: never;
+  };
 }
 
 export declare const models: {
   public: {
+    jobsListings: Models.public_jobsListings;
     messages: Models.public_messages;
+    products: Models.public_products;
   };
 };
 
@@ -370,6 +473,77 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly jobsListings: {
+              columns: {
+                readonly category: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly descriptions: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly isOpen: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly lastDate: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly openings: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id']; readonly name: 'jobs_pkey' };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly messages: {
               columns: {
                 readonly category: {
@@ -440,11 +614,86 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly products: {
+              columns: {
+                readonly category: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly remainingQuantity: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id']; readonly name: 'products_pkey' };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
           };
           readonly valueSet: {
             readonly Category: {
               readonly kind: 'valueSet';
               readonly values: readonly ['complaint', 'action', 'general'];
+            };
+            readonly JobsCategory: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'web_front_end',
+                'web_back_end',
+                'web_full_stack',
+                'android_front_end',
+                'android_back_end',
+                'android_full_stack',
+                'system_programing',
+                'devops_junior',
+                'devops_senior',
+                'web3',
+                'applied_ai',
+                'ai_training',
+                'marketing',
+                'accouting',
+              ];
+            };
+            readonly ProductsCategory: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['service', 'finished_product'];
             };
             readonly Urgency: {
               readonly kind: 'valueSet';
@@ -461,12 +710,85 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly jobsListings: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'jobsListings';
+    };
     readonly messages: { readonly namespace: 'public' & NamespaceId; readonly model: 'messages' };
+    readonly products: { readonly namespace: 'public' & NamespaceId; readonly model: 'products' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly jobsListings: {
+            readonly fields: {
+              readonly category: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly descriptions: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly isOpen: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly lastDate: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly openings: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'jobsListings';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly category: { readonly column: 'category' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly descriptions: { readonly column: 'descriptions' };
+                readonly id: { readonly column: 'id' };
+                readonly isOpen: { readonly column: 'isOpen' };
+                readonly lastDate: { readonly column: 'lastDate' };
+                readonly openings: { readonly column: 'openings' };
+                readonly title: { readonly column: 'title' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
           readonly messages: {
             readonly fields: {
               readonly category: {
@@ -531,6 +853,55 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly products: {
+            readonly fields: {
+              readonly category: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly remainingQuantity: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'products';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly category: { readonly column: 'category' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly remainingQuantity: { readonly column: 'remainingQuantity' };
+                readonly title: { readonly column: 'title' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
         };
         readonly enum: {
           readonly Category: {
@@ -539,6 +910,32 @@ type ContractBase = Omit<
               { readonly name: 'complaint'; readonly value: 'complaint' },
               { readonly name: 'action'; readonly value: 'action' },
               { readonly name: 'general'; readonly value: 'general' },
+            ];
+          };
+          readonly JobsCategory: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'web_front_end'; readonly value: 'web_front_end' },
+              { readonly name: 'web_back_end'; readonly value: 'web_back_end' },
+              { readonly name: 'web_full_stack'; readonly value: 'web_full_stack' },
+              { readonly name: 'android_front_end'; readonly value: 'android_front_end' },
+              { readonly name: 'android_back_end'; readonly value: 'android_back_end' },
+              { readonly name: 'android_full_stack'; readonly value: 'android_full_stack' },
+              { readonly name: 'system_programing'; readonly value: 'system_programing' },
+              { readonly name: 'devops_junior'; readonly value: 'devops_junior' },
+              { readonly name: 'devops_senior'; readonly value: 'devops_senior' },
+              { readonly name: 'web3'; readonly value: 'web3' },
+              { readonly name: 'applied_ai'; readonly value: 'applied_ai' },
+              { readonly name: 'ai_training'; readonly value: 'ai_training' },
+              { readonly name: 'marketing'; readonly value: 'marketing' },
+              { readonly name: 'accouting'; readonly value: 'accouting' },
+            ];
+          };
+          readonly ProductsCategory: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'service'; readonly value: 'service' },
+              { readonly name: 'finished_product'; readonly value: 'finished_product' },
             ];
           };
           readonly Urgency: {
@@ -555,6 +952,26 @@ type ContractBase = Omit<
             { readonly name: 'complaint'; readonly value: 'complaint' },
             { readonly name: 'action'; readonly value: 'action' },
             { readonly name: 'general'; readonly value: 'general' },
+          ];
+          readonly JobsCategory: readonly [
+            { readonly name: 'web_front_end'; readonly value: 'web_front_end' },
+            { readonly name: 'web_back_end'; readonly value: 'web_back_end' },
+            { readonly name: 'web_full_stack'; readonly value: 'web_full_stack' },
+            { readonly name: 'android_front_end'; readonly value: 'android_front_end' },
+            { readonly name: 'android_back_end'; readonly value: 'android_back_end' },
+            { readonly name: 'android_full_stack'; readonly value: 'android_full_stack' },
+            { readonly name: 'system_programing'; readonly value: 'system_programing' },
+            { readonly name: 'devops_junior'; readonly value: 'devops_junior' },
+            { readonly name: 'devops_senior'; readonly value: 'devops_senior' },
+            { readonly name: 'web3'; readonly value: 'web3' },
+            { readonly name: 'applied_ai'; readonly value: 'applied_ai' },
+            { readonly name: 'ai_training'; readonly value: 'ai_training' },
+            { readonly name: 'marketing'; readonly value: 'marketing' },
+            { readonly name: 'accouting'; readonly value: 'accouting' },
+          ];
+          readonly ProductsCategory: readonly [
+            { readonly name: 'service'; readonly value: 'service' },
+            { readonly name: 'finished_product'; readonly value: 'finished_product' },
           ];
           readonly Urgency: readonly [
             { readonly name: 'low'; readonly value: 'low' },
@@ -599,6 +1016,30 @@ type ContractBase = Omit<
             readonly params: { readonly precision: 3 };
           };
           readonly ref: {
+            readonly entry: 'jobsListings';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'jobsListings';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
             readonly entry: 'messages';
             readonly field: 'createdAt';
             readonly namespace: 'public';
@@ -612,6 +1053,30 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'messages';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'products';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'products';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };

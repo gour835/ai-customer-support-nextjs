@@ -1,4 +1,6 @@
 // use prisma-8
+
+// message  ###############
 enum Category {
   complaint
   action
@@ -12,7 +14,7 @@ enum Urgency {
 }
 
 model messages {
-  id        Uuid      @id(map: "message_pkey") @default(sql`gen_random_uuid()`)
+  id        Uuid     @id(map: "message_pkey") @default(sql`gen_random_uuid()`)
   uid       String
   from      String
   message   String?
@@ -21,4 +23,49 @@ model messages {
   reply     String
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt DateTime @default(now()) @onCreate(now())
+}
+
+// jobsListings  ###############
+enum JobsCategory {
+  web_front_end
+  web_back_end
+  web_full_stack
+  android_front_end
+  android_back_end
+  android_full_stack
+  system_programing
+  devops_junior
+  devops_senior
+  web3
+  applied_ai
+  ai_training
+  marketing
+  accouting
+}
+
+model jobsListings {
+  id           Uuid         @id(map: "jobs_pkey") @default(sql`gen_random_uuid()`)
+  title        String
+  descriptions String
+  category     JobsCategory
+  openings     Int
+  isOpen       Boolean
+  lastDate     DateTime 
+  createdAt    DateTime     @default(now()) @onCreate(now())
+  updatedAt    DateTime     @default(now()) @onCreate(now())
+}
+
+// products
+enum ProductsCategory {
+  service
+  finished_product
+}
+
+model products {
+  id                Uuid             @id(map: "products_pkey") @default(sql`gen_random_uuid()`)
+  title             String
+  category          ProductsCategory
+  remainingQuantity Int
+  createdAt         DateTime         @default(now()) @onCreate(now())
+  updatedAt         DateTime         @default(now()) @onCreate(now())
 }

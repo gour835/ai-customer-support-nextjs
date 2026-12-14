@@ -4,8 +4,16 @@
   "target": "postgres",
   "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
+    "jobsListings": {
+      "model": "jobsListings",
+      "namespace": "public"
+    },
     "messages": {
       "model": "messages",
+      "namespace": "public"
+    },
+    "products": {
+      "model": "products",
       "namespace": "public"
     }
   },
@@ -30,6 +38,80 @@
               }
             ]
           },
+          "JobsCategory": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "web_front_end",
+                "value": "web_front_end"
+              },
+              {
+                "name": "web_back_end",
+                "value": "web_back_end"
+              },
+              {
+                "name": "web_full_stack",
+                "value": "web_full_stack"
+              },
+              {
+                "name": "android_front_end",
+                "value": "android_front_end"
+              },
+              {
+                "name": "android_back_end",
+                "value": "android_back_end"
+              },
+              {
+                "name": "android_full_stack",
+                "value": "android_full_stack"
+              },
+              {
+                "name": "system_programing",
+                "value": "system_programing"
+              },
+              {
+                "name": "devops_junior",
+                "value": "devops_junior"
+              },
+              {
+                "name": "devops_senior",
+                "value": "devops_senior"
+              },
+              {
+                "name": "web3",
+                "value": "web3"
+              },
+              {
+                "name": "applied_ai",
+                "value": "applied_ai"
+              },
+              {
+                "name": "ai_training",
+                "value": "ai_training"
+              },
+              {
+                "name": "marketing",
+                "value": "marketing"
+              },
+              {
+                "name": "accouting",
+                "value": "accouting"
+              }
+            ]
+          },
+          "ProductsCategory": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "service",
+                "value": "service"
+              },
+              {
+                "name": "finished_product",
+                "value": "finished_product"
+              }
+            ]
+          },
           "Urgency": {
             "codecId": "pg/text@1",
             "members": [
@@ -49,6 +131,122 @@
           }
         },
         "models": {
+          "jobsListings": {
+            "fields": {
+              "category": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "JobsCategory",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "descriptions": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "isOpen": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "openings": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "category": {
+                  "column": "category"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "descriptions": {
+                  "column": "descriptions"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "isOpen": {
+                  "column": "isOpen"
+                },
+                "lastDate": {
+                  "column": "lastDate"
+                },
+                "openings": {
+                  "column": "openings"
+                },
+                "title": {
+                  "column": "title"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "jobsListings"
+            }
+          },
           "messages": {
             "fields": {
               "category": {
@@ -167,6 +365,89 @@
               "namespaceId": "public",
               "table": "messages"
             }
+          },
+          "products": {
+            "fields": {
+              "category": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "ProductsCategory",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "remainingQuantity": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "category": {
+                  "column": "category"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "remainingQuantity": {
+                  "column": "remainingQuantity"
+                },
+                "title": {
+                  "column": "title"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "products"
+            }
           }
         }
       }
@@ -177,6 +458,98 @@
       "public": {
         "entries": {
           "table": {
+            "jobsListings": {
+              "checks": [
+                {
+                  "expression": "\"category\" IN ('web_front_end', 'web_back_end', 'web_full_stack', 'android_front_end', 'android_back_end', 'android_full_stack', 'system_programing', 'devops_junior', 'devops_senior', 'web3', 'applied_ai', 'ai_training', 'marketing', 'accouting')",
+                  "name": "jobsListings_category_check_793624b9",
+                  "prefix": "jobsListings_category_check"
+                }
+              ],
+              "columns": {
+                "category": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "JobsCategory",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "descriptions": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "isOpen": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "nullable": false
+                },
+                "lastDate": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "openings": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "title": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ],
+                "name": "jobs_pkey"
+              },
+              "uniques": []
+            },
             "messages": {
               "checks": [
                 {
@@ -276,6 +649,80 @@
                 "name": "message_pkey"
               },
               "uniques": []
+            },
+            "products": {
+              "checks": [
+                {
+                  "expression": "\"category\" IN ('service', 'finished_product')",
+                  "name": "products_category_check_6fdf947b",
+                  "prefix": "products_category_check"
+                }
+              ],
+              "columns": {
+                "category": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ProductsCategory",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "remainingQuantity": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "title": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ],
+                "name": "products_pkey"
+              },
+              "uniques": []
             }
           },
           "valueSet": {
@@ -285,6 +732,32 @@
                 "complaint",
                 "action",
                 "general"
+              ]
+            },
+            "JobsCategory": {
+              "kind": "valueSet",
+              "values": [
+                "web_front_end",
+                "web_back_end",
+                "web_full_stack",
+                "android_front_end",
+                "android_back_end",
+                "android_full_stack",
+                "system_programing",
+                "devops_junior",
+                "devops_senior",
+                "web3",
+                "applied_ai",
+                "ai_training",
+                "marketing",
+                "accouting"
+              ]
+            },
+            "ProductsCategory": {
+              "kind": "valueSet",
+              "values": [
+                "service",
+                "finished_product"
               ]
             },
             "Urgency": {
@@ -301,12 +774,40 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ee5f499cae662f11380d626664e929ef7268c2a801d650933a5086176f0c86e5"
+    "storageHash": "0ea5d6f7b3306e724ef5f228d51baf3228249f967a98053fcc4f26f33a4f9ccc"
   },
   "execution": {
-    "executionHash": "08faab673b68175d2392d7290087394f2803a057cb2c34ec04fc91e38cb425c4",
+    "executionHash": "c150067560c8ebad1306d4e1e8f2bbb3426f6f3e025817df92afdab4ebb6ff82",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "jobsListings",
+            "field": "createdAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "jobsListings",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",
@@ -331,6 +832,34 @@
           },
           "ref": {
             "entry": "messages",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "products",
+            "field": "createdAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "products",
             "field": "updatedAt",
             "namespace": "public"
           }

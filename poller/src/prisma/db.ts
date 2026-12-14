@@ -10,3 +10,14 @@ export const db = postgres({
   contract,
   url: "postgresql://postgres:gouransh835@localhost:5432/ai_customer_support?sslmode=disable",
 });
+
+
+/* 
+Get-Content ..\.env | ForEach-Object {
+   if ($_ -match '^\s*([^#][^=]+)=(.*)$') {
+     [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim().Trim('"').Trim("'"), "Process")
+   }
+ }
+ pnpm prisma db init
+ 
+ */
