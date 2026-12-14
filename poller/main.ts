@@ -73,7 +73,6 @@ app.get('/get-redis', async (req: Request, res: Response) => {
   try {
     const RawUserSession = await redisClient.hGetAll('user-session:123');
     const userSession = JSON.stringify(RawUserSession, null, 2);
-    await redisClient.close()
     return res.status(200).json({ userSession });
   } catch (error) {
     console.log('error in getting redis cache: ', error);
