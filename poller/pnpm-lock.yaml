@@ -47,6 +47,9 @@ importers:
       pg:
         specifier: ^8.23.1
         version: 8.23.1
+      redis:
+        specifier: ^6.4.0
+        version: 6.4.0
       temporal-polyfill:
         specifier: ^1.0.9
         version: 1.0.9

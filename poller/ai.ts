@@ -78,7 +78,7 @@ export async function getAiEmailResponse(emailBody: string) {
       `,
       prompt: `Analyze this customer email:\n\n${emailBody}`,
     });
-
+    
     console.log(result.output);
     return { success: true, result };
   } catch (error) {
